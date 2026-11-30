@@ -18,6 +18,7 @@ hosts/<host>/                    what each host installs, committed as is
   skills/                        copy of skills/
   LICENSE                        copy of LICENSE
 scripts/sync-hosts.sh            copies skills/ and LICENSE into each host
+.githooks/pre-push               runs the copy check before each push
 ```
 
 Manifests and MCP config are written by hand in each `hosts/<host>/`, since
@@ -32,7 +33,14 @@ repo. CI fails if they differ.
 
 ```bash
 scripts/sync-hosts.sh            # copy
-scripts/sync-hosts.sh --check    # what CI runs
+scripts/sync-hosts.sh --check    # what CI runs on every push and PR
+```
+
+To catch a stale copy before it leaves your machine, enable the pre-push hook
+once per clone:
+
+```bash
+git config core.hooksPath .githooks
 ```
 
 Validate each host:
