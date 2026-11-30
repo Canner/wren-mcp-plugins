@@ -5,7 +5,8 @@
 #   scripts/sync-hosts.sh --check   fail if any copy differs (CI)
 #
 # Each host directory is installed on its own, so it needs real copies, not
-# symlinks. A host gets skills/ only if it already has a skills/ directory.
+# symlinks. Every host gets the full skills/ directory; --check fails if a
+# host is missing a skill or has a stale or extra file.
 set -euo pipefail
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,8 +16,7 @@ stale=0
 
 for host in "$root"/hosts/*/; do
   host="${host%/}"
-  pairs=("$root/LICENSE:$host/LICENSE")
-  [ -d "$host/skills" ] && pairs+=("$root/skills:$host/skills")
+  pairs=("$root/LICENSE:$host/LICENSE" "$root/skills:$host/skills")
   for pair in "${pairs[@]}"; do
     src="${pair%%:*}" dst="${pair#*:}"
     if [ "$check" = 1 ]; then

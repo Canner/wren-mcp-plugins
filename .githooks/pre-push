@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Block a push when a host's copy of skills/ or LICENSE is stale.
+# Enable once per clone: git config core.hooksPath .githooks
+exec "$(git rev-parse --show-toplevel)/scripts/sync-hosts.sh" --check
